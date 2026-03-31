@@ -26,3 +26,18 @@ C:\Users\s32504\Desktop\New folder\LinqConsoleLab.PL\bin\Debug\net9.0\LinqConsol
 C:\Users\s32504\Desktop\New folder\LinqConsoleLab.PL\bin\Debug\net9.0\LinqConsoleLab.PL.pdb
 C:\Users\s32504\Desktop\New folder\LinqConsoleLab.PL\obj\Debug\net9.0\LinqConsoleLab.PL.genruntimeconfig.cache
 C:\Users\s32504\Desktop\New folder\LinqConsoleLab.PL\obj\Debug\net9.0\ref\LinqConsoleLab.PL.dll
+C:\Users\takom\RiderProjects\APBD-3\bin\Debug\net9.0\LinqConsoleLab.PL.exe
+C:\Users\takom\RiderProjects\APBD-3\bin\Debug\net9.0\LinqConsoleLab.PL.deps.json
+C:\Users\takom\RiderProjects\APBD-3\bin\Debug\net9.0\LinqConsoleLab.PL.runtimeconfig.json
+C:\Users\takom\RiderProjects\APBD-3\bin\Debug\net9.0\LinqConsoleLab.PL.dll
+C:\Users\takom\RiderProjects\APBD-3\bin\Debug\net9.0\LinqConsoleLab.PL.pdb
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.AssemblyInfoInputs.cache
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.AssemblyInfo.cs
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.csproj.CoreCompileInputs.cache
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.sourcelink.json
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.dll
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\refint\LinqConsoleLab.PL.dll
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.pdb
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\LinqConsoleLab.PL.genruntimeconfig.cache
+C:\Users\takom\RiderProjects\APBD-3\obj\Debug\net9.0\ref\LinqConsoleLab.PL.dll

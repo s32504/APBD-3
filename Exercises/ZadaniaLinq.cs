@@ -145,7 +145,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow()
     {
-        throw Niezaimplementowano(nameof(Zadanie07_LiczbaAktywnychZapisow));
+        var query7 =  (from z in DaneUczelni.Zapisy
+                where z.CzyAktywny == true
+                select z).Count();
+
+        return new[] { query7.ToString() };
     }
 
     /// <summary>
@@ -159,7 +163,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
     {
-        throw Niezaimplementowano(nameof(Zadanie08_UnikalneMiastaStudentow));
+        var query8 = from s in DaneUczelni.Studenci
+            orderby s.Miasto
+            select s.Miasto;
+
+        return query8.Distinct();
     }
 
     /// <summary>
@@ -174,7 +182,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
-        throw Niezaimplementowano(nameof(Zadanie09_TrzyNajnowszeZapisy));
+        var query9 = (from z in DaneUczelni.Zapisy
+                orderby z.DataZapisu descending
+                select $"{z.DataZapisu:yyyy-MM-dd}, {z.StudentId}, {z.PrzedmiotId}")
+            .Take(3);
+
+        return query9;
     }
 
     /// <summary>
@@ -190,9 +203,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow()
     {
-        throw Niezaimplementowano(nameof(Zadanie10_DrugaStronaPrzedmiotow));
-    }
+        var query10 = (from p in DaneUczelni.Przedmioty
+                orderby p.Nazwa
+                select $"{p.Nazwa}, {p.Kategoria}")
+            .Skip(2)
+            .Take(2);
 
+        return query10;
+    }
     /// <summary>
     /// Zadanie:
     /// Połącz studentów z zapisami po StudentId.
@@ -205,7 +223,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie11_PolaczStudentowIZapisy()
     {
-        throw Niezaimplementowano(nameof(Zadanie11_PolaczStudentowIZapisy));
+        var query11 = from s in DaneUczelni.Studenci
+            join z in DaneUczelni.Zapisy
+                on s.Id equals z.StudentId
+            select $"{s.Imie} {s.Nazwisko}, {z.DataZapisu:yyyy-MM-dd}";
+
+        return query11;
     }
 
     /// <summary>
@@ -221,7 +244,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie12_ParyStudentPrzedmiot()
     {
-        throw Niezaimplementowano(nameof(Zadanie12_ParyStudentPrzedmiot));
+        var query12 = from z in DaneUczelni.Zapisy
+            join s in DaneUczelni.Studenci
+                on z.StudentId equals s.Id
+            join p in DaneUczelni.Przedmioty
+                on z.PrzedmiotId equals p.Id
+            select $"{s.Imie} {s.Nazwisko}, {p.Nazwa}";
+
+        return query12;
     }
 
     /// <summary>
@@ -236,7 +266,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie13_GrupowanieZapisowWedlugPrzedmiotu()
     {
-        throw Niezaimplementowano(nameof(Zadanie13_GrupowanieZapisowWedlugPrzedmiotu));
+        var query13 = from z in DaneUczelni.Zapisy
+            join p in DaneUczelni.Przedmioty
+                on z.PrzedmiotId equals p.Id
+            group z by p.Nazwa into grupa
+            select $"{grupa.Key}, {grupa.Count()}";
+
+        return query13;
     }
 
     /// <summary>
@@ -253,7 +289,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie14_SredniaOcenaNaPrzedmiot()
     {
-        throw Niezaimplementowano(nameof(Zadanie14_SredniaOcenaNaPrzedmiot));
+        var query14 = from z in DaneUczelni.Zapisy
+            join p in DaneUczelni.Przedmioty
+                on z.PrzedmiotId equals p.Id
+            where z.OcenaKoncowa != null
+            group z by p.Nazwa into grupa
+            select $"{grupa.Key}, {grupa.Average(x => x.OcenaKoncowa)}";
+
+        return query14;
     }
 
     /// <summary>
